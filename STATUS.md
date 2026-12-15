@@ -21,3 +21,7 @@ Ruido inicial, simetría y entrenamiento desde cero: Transformer causal FP32 (~4
 2. Ejecutar `data_prep.py` (40k/10k aritmética disjoint, NL 90/10 doc-level, BPE-4096 solo train) y asserts `train ∩ val = ∅`.
 3. Correr DRY-00 CPU 50 steps → `results/dry_run_report.json`.
 4. Fijar `requirements.lock` y sincronizar a Spark para Hot Burst.
+
+## Actualización (cierre Cold Staging)
+
+Cold Staging completado: scripts, datasets auditados, `requirements.lock` y `results/dry_run_report.json` presentes. Dry-run CPU/mock ejecutado; NO hubo ejecución real en Spark. Próximo paso: Hot Burst en `dgx-spark` cuando se retome.
