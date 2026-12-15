@@ -1,0 +1,329 @@
+{
+  "experiment": "EXP-01",
+  "phase": "FASE 1 COLD STAGING (laptop CPU only, no SSH)",
+  "dry_run": true,
+  "timestamp": "2026-12-15T15:02:57.902899+00:00",
+  "workspace": "/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-01-ruido-inicial-y-entrenamiento-desde-cero",
+  "deliverables": {
+    "src": [
+      "src/data_prep.py",
+      "src/model.py",
+      "src/exp01_runner.py",
+      "src/evaluate.py",
+      "src/report_builder.py"
+    ],
+    "data": [
+      "data/arithmetic_train.jsonl",
+      "data/arithmetic_val.jsonl",
+      "data/arithmetic_vocab.json",
+      "data/nl_raw_es.txt",
+      "data/nl_train.txt",
+      "data/nl_val.txt",
+      "data/bpe_nl_train_4096.json"
+    ],
+    "results": [
+      "results/results_EXP01.json",
+      "results/zero_audit_A1.json",
+      "results/samples_step0_and_final.json",
+      "results/failures_10_real.json",
+      "results/report_EXP01.md",
+      "results/data_audit.json",
+      "results/dry_run_report.json"
+    ],
+    "lock": "requirements.lock"
+  },
+  "data_prep": {
+    "command": "/tmp/opencode/staging-venv/bin/python src/data_prep.py --seed 42 --arith-n 50000 --nl-input data/nl_raw_es.txt --bpe-vocab 4096",
+    "exit_code": 0,
+    "observed_elapsed_sec": 8.58,
+    "observed_stdout": [
+      "DATA PREP OK",
+      "arithmetic: train=40000 val=10000 vocab=19 max_input_len=16",
+      "nl: train_bytes=6482383 val_bytes=724937 val_fraction=0.1006",
+      "nl val docs=['pg14944', 'pg44358', 'pg54791'] duplicates_removed=372",
+      "bpe: vocab_size=4096 train_tokens=1842372 val_tokens=221874"
+    ],
+    "audit_file": "results/data_audit.json",
+    "observed_numbers": {
+      "arithmetic_train": 40000,
+      "arithmetic_val": 10000,
+      "arithmetic_total": 50000,
+      "arithmetic_unique_full_train": 40000,
+      "arithmetic_unique_full_val": 10000,
+      "arithmetic_train_val_full_intersection": 0,
+      "arithmetic_vocab_size": 19,
+      "arithmetic_max_input_len_tokens": 16,
+      "test_prompts_covered_by_vocab": true,
+      "nl_total_bytes": 7207320,
+      "nl_train_bytes": 6482383,
+      "nl_val_bytes": 724937,
+      "nl_val_fraction": 0.100583,
+      "nl_train_paragraphs": 17758,
+      "nl_val_paragraphs": 3475,
+      "nl_duplicate_paragraphs_removed": 372,
+      "nl_train_val_paragraph_sha256_intersection": 0,
+      "nl_val_document_ids": [
+        "pg14944",
+        "pg44358",
+        "pg54791"
+      ],
+      "nl_canary_prompts_in_train": {
+        "El cielo durante la tarde mostraba": false,
+        "La teoría principal sostiene que": false,
+        "El agua hierve a": false
+      },
+      "bpe_vocab_size": 4096,
+      "bpe_train_tokens": 1842372,
+      "bpe_val_tokens": 221874,
+      "split_hygiene_verified": true
+    }
+  },
+  "dry_run_A3": {
+    "command": "/tmp/opencode/staging-venv/bin/python src/exp01_runner.py --run A3 --device cpu --max-steps 50 --batch-size 16 --dry-run --seed 42",
+    "exit_code": 0,
+    "timing": {
+      "shell_elapsed_wall": "20.45",
+      "runner_wall_time_sec": 14.7261801500008,
+      "user_time_sec": 65.15,
+      "system_time_sec": 0.66,
+      "cpu_percent": 321.0
+    },
+    "memory": {
+      "runner_peak_rss_mb": 548.515625,
+      "max_rss_kbytes_from_time": 561680,
+      "under_1gib": true,
+      "peak_cuda_allocated_mb": 0.0,
+      "peak_cuda_reserved_mb": 0.0
+    },
+    "observed_stdout": [
+      "RUN_OK run=A3 device=cpu dry_run=True steps=50/50 params=4776723 final_exact_match_pct=0.0 final_token_acc_pct=45.525727069351234 final_val_loss=1.5737737133643415 peak_rss_mb=548.52 wall_time_sec=14.73 stopped_early=False",
+      "results=/home/jr_g/Develop/IA_Aplicada/experiments/lab-ia-local-slms-spark/exp-01-ruido-inicial-y-entrenamiento-desde-cero/results/results_EXP01.json",
+      "MASKING_OK prompt_masked=True response_tail=True masked_positions=8 response_positions=4"
+    ],
+    "observed": {
+      "steps_completed": 50,
+      "max_steps": 50,
+      "batch_size": 16,
+      "device": "cpu",
+      "model_params": 4776723,
+      "init_scheme": "calibrated_0.02_res_scale",
+      "precision": "float32",
+      "time_series_points": 6,
+      "time_series_steps": [
+        1,
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "initial_val_loss": 3.0279365499725457,
+      "final_train_loss": 1.5436227321624756,
+      "final_val_loss": 1.5737737133643415,
+      "final_metrics": {
+        "exact_match_pct": 0.0,
+        "token_acc_pct": 45.525727069351234,
+        "overfit_gap_pct": 1.9532610250969216
+      },
+      "eval_size_final": 512,
+      "val_telemetry_size": 512,
+      "last_grad_norm_L1": 1.0820614504665576,
+      "last_grad_norm_L6": 0.09147585270579368,
+      "last_grad_ratio_L1_L6": 11.828929913850637,
+      "is_nan_or_inf_any": false,
+      "stopped_early": false,
+      "samples_file_runs": [
+        "A3"
+      ],
+      "samples_step0_count_A3": 5,
+      "samples_final_count_A3": 5,
+      "samples_canary": {
+        "prompt": "2 + 2 =",
+        "step0_output": "========",
+        "final_output": " 144440"
+      },
+      "failures_count": 10,
+      "failures_source_runs": [
+        "A3"
+      ],
+      "failures_categories_unique": [
+        "arithmetic carry error"
+      ],
+      "report_generated": true
+    },
+    "dry_run_caveats": [
+      "A3 50-step CPU dry-run evaluates exact match, token accuracy and val loss on a deterministic 512-example validation subset; Spark non-dry-run defaults to full 10,000 validation examples.",
+      "Val telemetry during the 50-step dry-run also uses the 512-example subset; dry-run logged steps 1, 10, 20, 30, 40, 50 (default dry-run log interval 10 for <=100 steps).",
+      "samples_step0_and_final.json contains the A3 dry-run run only (5 step-0 + 5 final greedy completions, including canary prompt); Spark evaluate.py exports all 5 runs.",
+      "failures_10_real.json contains exactly 10 real A3 validation failures from tau=0 greedy decoding; Spark evaluate.py exports A3/B1 validation failures."
+    ]
+  },
+  "unit_checks": {
+    "A1": {
+      "command": "/tmp/opencode/staging-venv/bin/python src/exp01_runner.py --run A1 --device cpu --max-steps 1 --batch-size 4 --dry-run --skip-inline-artifacts --val-telemetry-size 8 --eval-val-size 8 --eval-batch-size 4 --seed 42 --results-dir /tmp/opencode/exp01-unit/A1",
+      "exit_code": 0,
+      "stdout_tail": [
+        "results=/tmp/opencode/exp01-unit/A1/results_EXP01.json",
+        "MASKING_OK prompt_masked=True response_tail=True masked_positions=8 response_positions=4",
+        "ZERO_AUDIT_OK all_zero=True max_row_grad_std=0.0 tensors=78"
+      ],
+      "schema_valid": true,
+      "model_params": 4776723,
+      "steps_completed": 1,
+      "peak_rss_mb": 521.1171875,
+      "final_metrics": {
+        "exact_match_pct": 0.0,
+        "token_acc_pct": 2.3255813953488373,
+        "overfit_gap_pct": -0.014308405523892074
+      },
+      "zero_audit_file_in_scratch": "/tmp/opencode/exp01-unit/A1/zero_audit_A1.json",
+      "zero_audit_all_zero": true,
+      "zero_audit_max_row_grad_std": 0.0
+    },
+    "A2-High": {
+      "command": "/tmp/opencode/staging-venv/bin/python src/exp01_runner.py --run A2-High --device cpu --max-steps 1 --batch-size 4 --dry-run --skip-inline-artifacts --val-telemetry-size 8 --eval-val-size 8 --eval-batch-size 4 --seed 42 --results-dir /tmp/opencode/exp01-unit/A2-High",
+      "exit_code": 0,
+      "stdout_tail": [
+        "RUN_OK run=A2-High device=cpu dry_run=True steps=1/1 params=4776723 final_exact_match_pct=0.0 final_token_acc_pct=4.651162790697675 final_val_loss=26.71028314634811 peak_rss_mb=520.44 wall_time_sec=0.45 stopped_early=False",
+        "results=/tmp/opencode/exp01-unit/A2-High/results_EXP01.json",
+        "MASKING_OK prompt_masked=True response_tail=True masked_positions=8 response_positions=4"
+      ],
+      "schema_valid": true,
+      "model_params": 4776723,
+      "steps_completed": 1,
+      "peak_rss_mb": 520.44140625,
+      "final_metrics": {
+        "exact_match_pct": 0.0,
+        "token_acc_pct": 4.651162790697675,
+        "overfit_gap_pct": 0.08503391000802674
+      }
+    },
+    "A2-Low": {
+      "command": "/tmp/opencode/staging-venv/bin/python src/exp01_runner.py --run A2-Low --device cpu --max-steps 1 --batch-size 4 --dry-run --skip-inline-artifacts --val-telemetry-size 8 --eval-val-size 8 --eval-batch-size 4 --seed 42 --results-dir /tmp/opencode/exp01-unit/A2-Low",
+      "exit_code": 0,
+      "stdout_tail": [
+        "RUN_OK run=A2-Low device=cpu dry_run=True steps=1/1 params=4776723 final_exact_match_pct=0.0 final_token_acc_pct=4.651162790697675 final_val_loss=2.926258974297102 peak_rss_mb=520.54 wall_time_sec=0.54 stopped_early=False",
+        "results=/tmp/opencode/exp01-unit/A2-Low/results_EXP01.json",
+        "MASKING_OK prompt_masked=True response_tail=True masked_positions=8 response_positions=4"
+      ],
+      "schema_valid": true,
+      "model_params": 4776723,
+      "steps_completed": 1,
+      "peak_rss_mb": 520.5390625,
+      "final_metrics": {
+        "exact_match_pct": 0.0,
+        "token_acc_pct": 4.651162790697675,
+        "overfit_gap_pct": -0.6174176656901511
+      }
+    },
+    "A3": {
+      "command": "/tmp/opencode/staging-venv/bin/python src/exp01_runner.py --run A3 --device cpu --max-steps 1 --batch-size 4 --dry-run --skip-inline-artifacts --val-telemetry-size 8 --eval-val-size 8 --eval-batch-size 4 --seed 42 --results-dir /tmp/opencode/exp01-unit/A3",
+      "exit_code": 0,
+      "stdout_tail": [
+        "RUN_OK run=A3 device=cpu dry_run=True steps=1/1 params=4776723 final_exact_match_pct=0.0 final_token_acc_pct=39.53488372093023 final_val_loss=2.3640029374943223 peak_rss_mb=521.17 wall_time_sec=0.86 stopped_early=False",
+        "results=/tmp/opencode/exp01-unit/A3/results_EXP01.json",
+        "MASKING_OK prompt_masked=True response_tail=True masked_positions=8 response_positions=4"
+      ],
+      "schema_valid": true,
+      "model_params": 4776723,
+      "steps_completed": 1,
+      "peak_rss_mb": 521.16796875,
+      "final_metrics": {
+        "exact_match_pct": 0.0,
+        "token_acc_pct": 39.53488372093023,
+        "overfit_gap_pct": -19.356575204220913
+      }
+    },
+    "B1": {
+      "command": "/tmp/opencode/staging-venv/bin/python src/exp01_runner.py --run B1 --device cpu --max-steps 1 --batch-size 4 --dry-run --skip-inline-artifacts --val-telemetry-size 8 --eval-val-size 8 --eval-batch-size 4 --seed 42 --results-dir /tmp/opencode/exp01-unit/B1",
+      "exit_code": 0,
+      "stdout_tail": [
+        "RUN_OK run=B1 device=cpu dry_run=True steps=1/1 params=5824512 final_exact_match_pct=None final_token_acc_pct=5.46875 final_val_loss=8.119351863861084 peak_rss_mb=590.56 wall_time_sec=11.17 stopped_early=False",
+        "results=/tmp/opencode/exp01-unit/B1/results_EXP01.json"
+      ],
+      "schema_valid": true,
+      "model_params": 5824512,
+      "steps_completed": 1,
+      "peak_rss_mb": 590.5625,
+      "final_metrics": {
+        "exact_match_pct": null,
+        "token_acc_pct": 5.46875,
+        "overfit_gap_pct": -2.7757603040188306
+      }
+    }
+  },
+  "checks": {
+    "zero_audit_A1": {
+      "path": "results/zero_audit_A1.json",
+      "source": "A1 tiny unit run max_steps=1 batch_size=4 CPU dry-run (init audit + step-1 backward grads)",
+      "all_parameters_zero_at_step0": true,
+      "num_parameter_tensors_listed": 78,
+      "num_unique_parameters": 4776723,
+      "max_row_grad_std": 0.0,
+      "max_row_grad_std_is_zero": true,
+      "nonzero_grad_params": [
+        "lm_head.bias"
+      ],
+      "lm_head_bias_grad_norm": 0.30037569999694824
+    },
+    "masking": {
+      "result": {
+        "prompt": "45 + 12 =",
+        "target": "57",
+        "prompt_len_tokens": 9,
+        "input_len_tokens": 12,
+        "masked_prompt_positions": 8,
+        "response_label_positions": 4,
+        "prompt_fully_masked": true,
+        "first_response_label_is_space": true,
+        "response_tail_matches": true,
+        "eos_id": 2
+      },
+      "all_assertions_passed": true
+    },
+    "split_intersection": {
+      "arithmetic_train_val_full_intersection": 0,
+      "arithmetic_train_val_prompt_intersection": 0,
+      "nl_train_val_paragraph_sha256_intersection": 0,
+      "all_intersections_zero": true,
+      "split_hygiene_verified": true
+    },
+    "no_pretrained_weight_calls_grep": {
+      "command": "grep -rn \"from_pretrained\" src/",
+      "matches": 0,
+      "passed": true
+    },
+    "no_checkpoints_or_weights_in_results": {
+      "command": "find results -type f \\( -name '*.pt' -o -name '*.pth' -o -name '*.bin' -o -name '*.gguf' -o -name '*.safetensors' \\)",
+      "matches": 0,
+      "passed": true
+    },
+    "schema_and_hygiene_validation": {
+      "passed": true,
+      "checks": [
+        "results_EXP01.json metadata/runs required keys present (dry_run=true)",
+        "A3 time_series entries contain exact Section 7 keys (6 points)",
+        "final_metrics and hardware keys present",
+        "zero_audit_A1.json all tensors min=max=abs_sum=0.0 and max_row_grad_std=0.0",
+        "samples_step0_and_final.json 5 step-0 + 5 final per run + canary + spec prompts",
+        "failures_10_real.json exactly 10 real validation failures with allowed categories",
+        "data_audit.json arithmetic/NL intersections zero, sizes in target bands, BPE-4096 trained on nl_train.txt"
+      ]
+    },
+    "py_compile": {
+      "passed": true
+    },
+    "latest_git_commit_metadata": "1942c6dc451c021344e501e75afeb0ce87c446d2"
+  },
+  "deviations_and_notes": [
+    "NL corpus: 11 Spanish public-domain Project Gutenberg works staged offline in data/nl_raw_es.txt with explicit [[DOC]] markers; headers/footers stripped by data_prep.py; val holdout is the 3 documents pg14944, pg44358, pg54791 (La Barraca, La Tía Tula, El Tesoro de Gastón), 724,937 bytes (10.06%).",
+    "BPE-4096 trained strictly on nl_train.txt; resulting train token count 1,842,372 (~higher than plan estimate 1.1M-1.4M due to 6.48 MB cleaned corpus); val tokens 221,874.",
+    "BPE tokenization for NL streams is paragraph-chunked (max_chars=50000) to keep CPU dry-run/unit peak RSS under ~1 GiB; token counts in data_audit.json use the same helper.",
+    "Arithmetic char vocab has 19 tokens (4 special + 15 chars) vs ~22 in plan; covers all spec prompts and max input length 16 tokens.",
+    "Model parameter counts: 4,776,723 (A runs) and 5,824,512 (B1, BPE-4096 tied embeddings), matching plan ~4.78M / ~5.82M.",
+    "requirements.lock pins the filtered runtime closure from /tmp/opencode/staging-venv (torch 2.15.0+cpu); dgx-spark must regenerate the lock after installing the CUDA 13.0 aarch64 wheel.",
+    "No git commit/push, no SSH, no sudo/Docker, no writes outside the workspace except /tmp/opencode scratch downloads/unit-check outputs.",
+    "git_commit recorded in results_EXP01.json is the submodule HEAD snapshot at run time (1942c6dc451c021344e501e75afeb0ce87c446d2); workspace changes remain uncommitted per instructions.",
+    "evaluate.py CLI standalone was smoke-tested on an isolated /tmp/opencode/eval-cli-test checkpoint (exit 0, samples + 10 failures generated); the checkpoint was not written into results/."
+  ]
+}

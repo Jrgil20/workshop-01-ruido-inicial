@@ -144,6 +144,33 @@ def load_tokenizer(domain: str, data_dir: Path):
     raise ValueError(f"Unknown domain: {domain}")
 
 
+def tokenize_text_chunked(tokenizer, text: str, max_chars: int = 50000):
+    """Tokenize long text in paragraph-aligned chunks to bound peak memory.
+
+    Encoding a multi-megabyte text in a single tokenizers encode call retains
+    large native Encoding buffers (~0.5 GB for 6 MB of Spanish text). Chunking
+    at paragraph boundaries keeps peak RSS low; the same helper is used by
+    data_prep, exp01_runner and evaluate so train/val/eval token streams match.
+    """
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    paragraphs = [p for p in re.split(r"\n\s*\n", text) if p.strip()]
+    if not paragraphs:
+        return list(tokenizer.encode(text))
+    ids = []
+    buf = []
+    size = 0
+    for p in paragraphs:
+        if buf and size + len(p) + 2 > max_chars:
+            ids.extend(tokenizer.encode("\n\n".join(buf)))
+            buf = []
+            size = 0
+        buf.append(p)
+        size += len(p) + 2
+    if buf:
+        ids.extend(tokenizer.encode("\n\n".join(buf)))
+    return ids
+
+
 def encode_arithmetic_example(prompt: str, target: str, tokenizer: CharTokenizer):
     """Encode one arithmetic example with prompt-token loss masking.
 
@@ -169,7 +196,7 @@ def encode_arithmetic_example(prompt: str, target: str, tokenizer: CharTokenizer
 
 _DOC_OPEN_RE = re.compile(r"^\[\[DOC\s+([^\]]*?)\]\]\s*$", re.M)
 _DOC_CLOSE_RE = re.compile(r"^\[\[/DOC\]\]\s*$", re.M)
-_ATTR_RE = re.compile(r'(\w+)="([^"]*)"')
+_ATTR_RE = re.compile(r'(\w+)=(?:"([^"]*)"|([^\s\]]+))')
 _GUTENBERG_START_RE = re.compile(
     r"\*\*\*\s*START OF (?:THE|THIS) PROJECT GUTENBERG EBOOK [^\n]*\*\*\*"
 )
@@ -187,7 +214,10 @@ def parse_raw_documents(raw_text: str, default_id: str):
         docs.append({"id": default_id, "title": default_id, "author": "", "source": "", "text": raw_text})
         return docs
     for match in markers:
-        attrs = dict(_ATTR_RE.findall(match.group(1)))
+        attrs = {
+            key: (quoted if quoted != "" or not unquoted else unquoted)
+            for key, quoted, unquoted in _ATTR_RE.findall(match.group(1))
+        }
         doc_id = attrs.get("id", f"doc{len(docs):03d}")
         body_start = match.end()
         close = _DOC_CLOSE_RE.search(raw_text, body_start)
@@ -478,8 +508,8 @@ def main():
             f"tokenizers library is required to fit BPE: {exc}"
         ) from exc
     adapter = BPETokenizerAdapter(bpe_tok)
-    train_ids = bpe_tok.encode(nl_meta["train_text"], add_special_tokens=False).ids
-    val_ids = bpe_tok.encode(nl_meta["val_text"], add_special_tokens=False).ids
+    train_ids = tokenize_text_chunked(adapter, nl_meta["train_text"])
+    val_ids = tokenize_text_chunked(adapter, nl_meta["val_text"])
 
     train_bytes = nl_train_path.stat().st_size
     val_bytes = nl_val_path.stat().st_size

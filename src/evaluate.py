@@ -31,6 +31,7 @@ from data_prep import (  # noqa: E402
     CharTokenizer,
     encode_arithmetic_example,
     load_tokenizer,
+    tokenize_text_chunked,
 )
 from model import build_model, count_parameters  # noqa: E402
 
@@ -258,7 +259,7 @@ def evaluate_arithmetic(
 
 
 def build_nl_stream(text, tokenizer):
-    ids = tokenizer.encode(text)
+    ids = tokenize_text_chunked(tokenizer, text)
     if not ids:
         raise ValueError("Empty NL text after tokenization")
     return torch.tensor(ids, dtype=torch.int32)

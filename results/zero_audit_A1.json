@@ -1,0 +1,1482 @@
+{
+  "run_id": "A1",
+  "dry_run": true,
+  "seed": 42,
+  "init_scheme": "zeros",
+  "all_parameters_zero_at_step0": true,
+  "num_parameter_tensors_listed": 78,
+  "num_unique_parameters": 4776723,
+  "explicitly_forced_to_zero": {
+    "module_types": [
+      "nn.Linear",
+      "nn.Embedding",
+      "nn.LayerNorm"
+    ],
+    "fields": [
+      "weight",
+      "bias"
+    ],
+    "tensor_count_by_module_type": {
+      "Linear": 25,
+      "Embedding": 2,
+      "LayerNorm": 13
+    },
+    "description": "Every Linear, Embedding and LayerNorm weight and bias is set to 0.0 in place (including token_emb, pos_emb, lm_head and LN)."
+  },
+  "tied_parameters": [
+    {
+      "alias": "lm_head.weight",
+      "shared_with": "token_emb.weight"
+    }
+  ],
+  "step_zero_tensors": [
+    {
+      "name": "token_emb.weight",
+      "shape": [
+        19,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "pos_emb.weight",
+      "shape": [
+        128,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.0.ln1.weight",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.0.ln1.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.0.attn.qkv.weight",
+      "shape": [
+        768,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.0.attn.qkv.bias",
+      "shape": [
+        768
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.0.attn.out_proj.weight",
+      "shape": [
+        256,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.0.attn.out_proj.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.0.ln2.weight",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.0.ln2.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.0.ffn.fc1.weight",
+      "shape": [
+        1024,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.0.ffn.fc1.bias",
+      "shape": [
+        1024
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.0.ffn.proj_out.weight",
+      "shape": [
+        256,
+        1024
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.0.ffn.proj_out.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.1.ln1.weight",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.1.ln1.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.1.attn.qkv.weight",
+      "shape": [
+        768,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.1.attn.qkv.bias",
+      "shape": [
+        768
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.1.attn.out_proj.weight",
+      "shape": [
+        256,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.1.attn.out_proj.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.1.ln2.weight",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.1.ln2.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.1.ffn.fc1.weight",
+      "shape": [
+        1024,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.1.ffn.fc1.bias",
+      "shape": [
+        1024
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.1.ffn.proj_out.weight",
+      "shape": [
+        256,
+        1024
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.1.ffn.proj_out.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.2.ln1.weight",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.2.ln1.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.2.attn.qkv.weight",
+      "shape": [
+        768,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.2.attn.qkv.bias",
+      "shape": [
+        768
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.2.attn.out_proj.weight",
+      "shape": [
+        256,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.2.attn.out_proj.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.2.ln2.weight",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.2.ln2.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.2.ffn.fc1.weight",
+      "shape": [
+        1024,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.2.ffn.fc1.bias",
+      "shape": [
+        1024
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.2.ffn.proj_out.weight",
+      "shape": [
+        256,
+        1024
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.2.ffn.proj_out.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.3.ln1.weight",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.3.ln1.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.3.attn.qkv.weight",
+      "shape": [
+        768,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.3.attn.qkv.bias",
+      "shape": [
+        768
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.3.attn.out_proj.weight",
+      "shape": [
+        256,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.3.attn.out_proj.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.3.ln2.weight",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.3.ln2.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.3.ffn.fc1.weight",
+      "shape": [
+        1024,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.3.ffn.fc1.bias",
+      "shape": [
+        1024
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.3.ffn.proj_out.weight",
+      "shape": [
+        256,
+        1024
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.3.ffn.proj_out.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.4.ln1.weight",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.4.ln1.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.4.attn.qkv.weight",
+      "shape": [
+        768,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.4.attn.qkv.bias",
+      "shape": [
+        768
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.4.attn.out_proj.weight",
+      "shape": [
+        256,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.4.attn.out_proj.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.4.ln2.weight",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.4.ln2.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.4.ffn.fc1.weight",
+      "shape": [
+        1024,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.4.ffn.fc1.bias",
+      "shape": [
+        1024
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.4.ffn.proj_out.weight",
+      "shape": [
+        256,
+        1024
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.4.ffn.proj_out.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.5.ln1.weight",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.5.ln1.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.5.attn.qkv.weight",
+      "shape": [
+        768,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.5.attn.qkv.bias",
+      "shape": [
+        768
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.5.attn.out_proj.weight",
+      "shape": [
+        256,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.5.attn.out_proj.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.5.ln2.weight",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.5.ln2.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.5.ffn.fc1.weight",
+      "shape": [
+        1024,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.5.ffn.fc1.bias",
+      "shape": [
+        1024
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.5.ffn.proj_out.weight",
+      "shape": [
+        256,
+        1024
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "blocks.5.ffn.proj_out.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "ln_f.weight",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "ln_f.bias",
+      "shape": [
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "lm_head.weight",
+      "shape": [
+        19,
+        256
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    },
+    {
+      "name": "lm_head.bias",
+      "shape": [
+        19
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "abs_sum": 0.0,
+      "is_all_zero": true
+    }
+  ],
+  "step_1_grad_variance": {
+    "step": 1,
+    "max_row_grad_std": 0.0,
+    "max_row_grad_std_is_zero": true,
+    "per_tensor": [
+      {
+        "name": "token_emb.weight",
+        "shape": [
+          19,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "pos_emb.weight",
+        "shape": [
+          128,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.0.ln1.weight",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.0.ln1.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.0.attn.qkv.weight",
+        "shape": [
+          768,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.0.attn.qkv.bias",
+        "shape": [
+          768
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.0.attn.out_proj.weight",
+        "shape": [
+          256,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.0.attn.out_proj.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.0.ln2.weight",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.0.ln2.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.0.ffn.fc1.weight",
+        "shape": [
+          1024,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.0.ffn.fc1.bias",
+        "shape": [
+          1024
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.0.ffn.proj_out.weight",
+        "shape": [
+          256,
+          1024
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.0.ffn.proj_out.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.1.ln1.weight",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.1.ln1.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.1.attn.qkv.weight",
+        "shape": [
+          768,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.1.attn.qkv.bias",
+        "shape": [
+          768
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.1.attn.out_proj.weight",
+        "shape": [
+          256,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.1.attn.out_proj.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.1.ln2.weight",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.1.ln2.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.1.ffn.fc1.weight",
+        "shape": [
+          1024,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.1.ffn.fc1.bias",
+        "shape": [
+          1024
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.1.ffn.proj_out.weight",
+        "shape": [
+          256,
+          1024
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.1.ffn.proj_out.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.2.ln1.weight",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.2.ln1.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.2.attn.qkv.weight",
+        "shape": [
+          768,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.2.attn.qkv.bias",
+        "shape": [
+          768
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.2.attn.out_proj.weight",
+        "shape": [
+          256,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.2.attn.out_proj.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.2.ln2.weight",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.2.ln2.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.2.ffn.fc1.weight",
+        "shape": [
+          1024,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.2.ffn.fc1.bias",
+        "shape": [
+          1024
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.2.ffn.proj_out.weight",
+        "shape": [
+          256,
+          1024
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.2.ffn.proj_out.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.3.ln1.weight",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.3.ln1.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.3.attn.qkv.weight",
+        "shape": [
+          768,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.3.attn.qkv.bias",
+        "shape": [
+          768
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.3.attn.out_proj.weight",
+        "shape": [
+          256,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.3.attn.out_proj.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.3.ln2.weight",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.3.ln2.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.3.ffn.fc1.weight",
+        "shape": [
+          1024,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.3.ffn.fc1.bias",
+        "shape": [
+          1024
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.3.ffn.proj_out.weight",
+        "shape": [
+          256,
+          1024
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.3.ffn.proj_out.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.4.ln1.weight",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.4.ln1.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.4.attn.qkv.weight",
+        "shape": [
+          768,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.4.attn.qkv.bias",
+        "shape": [
+          768
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.4.attn.out_proj.weight",
+        "shape": [
+          256,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.4.attn.out_proj.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.4.ln2.weight",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.4.ln2.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.4.ffn.fc1.weight",
+        "shape": [
+          1024,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.4.ffn.fc1.bias",
+        "shape": [
+          1024
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.4.ffn.proj_out.weight",
+        "shape": [
+          256,
+          1024
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.4.ffn.proj_out.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.5.ln1.weight",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.5.ln1.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.5.attn.qkv.weight",
+        "shape": [
+          768,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.5.attn.qkv.bias",
+        "shape": [
+          768
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.5.attn.out_proj.weight",
+        "shape": [
+          256,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.5.attn.out_proj.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.5.ln2.weight",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.5.ln2.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.5.ffn.fc1.weight",
+        "shape": [
+          1024,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.5.ffn.fc1.bias",
+        "shape": [
+          1024
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "blocks.5.ffn.proj_out.weight",
+        "shape": [
+          256,
+          1024
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "blocks.5.ffn.proj_out.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "ln_f.weight",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "ln_f.bias",
+        "shape": [
+          256
+        ],
+        "grad_norm": 0.0
+      },
+      {
+        "name": "lm_head.weight",
+        "shape": [
+          19,
+          256
+        ],
+        "grad_norm": 0.0,
+        "max_row_grad_std": 0.0,
+        "max_row_abs_diff": 0.0
+      },
+      {
+        "name": "lm_head.bias",
+        "shape": [
+          19
+        ],
+        "grad_norm": 0.30037569999694824
+      }
+    ],
+    "nonzero_grad_params": [
+      "lm_head.bias"
+    ]
+  },
+  "assertions": {
+    "all_parameters_zero_at_step0": true,
+    "step_1_max_row_grad_std_is_zero": true
+  }
+}

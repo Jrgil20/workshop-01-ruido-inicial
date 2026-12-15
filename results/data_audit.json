@@ -1,6 +1,6 @@
 {
   "experiment": "EXP-01",
-  "generated_at": "2026-12-15T14:56:39.228666+00:00",
+  "generated_at": "2026-12-15T14:59:42.944990+00:00",
   "seed": 42,
   "split_hygiene_verified": true,
   "arithmetic": {
@@ -67,7 +67,7 @@
     "input_file": "data/nl_raw_es.txt",
     "source_documents": [
       {
-        "id": "doc000",
+        "id": "pg14944",
         "title": "La Barraca",
         "author": "Vicente Blasco Ibáñez",
         "language": "Spanish",
@@ -77,7 +77,7 @@
         "paragraph_count": 1518
       },
       {
-        "id": "doc001",
+        "id": "pg15115",
         "title": "Novelas y teatro",
         "author": "Miguel de Cervantes Saavedra",
         "language": "Spanish",
@@ -87,7 +87,7 @@
         "paragraph_count": 764
       },
       {
-        "id": "doc002",
+        "id": "pg15532",
         "title": "Novelas Cortas",
         "author": "Pedro Antonio de Alarcón",
         "language": "English, Spanish",
@@ -97,7 +97,7 @@
         "paragraph_count": 2602
       },
       {
-        "id": "doc003",
+        "id": "pg2000",
         "title": "Don Quijote",
         "author": "Miguel de Cervantes Saavedra",
         "language": "Spanish",
@@ -107,7 +107,7 @@
         "paragraph_count": 5277
       },
       {
-        "id": "doc004",
+        "id": "pg21831",
         "title": "Misericordia",
         "author": "Benito Pérez Galdós",
         "language": "Spanish",
@@ -117,7 +117,7 @@
         "paragraph_count": 1508
       },
       {
-        "id": "doc005",
+        "id": "pg24536",
         "title": "Los cuatro jinetes del apocalipsis",
         "author": "Vicente Blasco Ibáñez",
         "language": "Spanish",
@@ -127,7 +127,7 @@
         "paragraph_count": 2105
       },
       {
-        "id": "doc006",
+        "id": "pg26983",
         "title": "Sangre y arena",
         "author": "Vicente Blasco Ibáñez",
         "language": "Spanish",
@@ -137,7 +137,7 @@
         "paragraph_count": 2195
       },
       {
-        "id": "doc007",
+        "id": "pg36990",
         "title": "La letra escarlata",
         "author": "Nathaniel Hawthorne",
         "language": "Spanish",
@@ -147,7 +147,7 @@
         "paragraph_count": 864
       },
       {
-        "id": "doc008",
+        "id": "pg44358",
         "title": "La Tía Tula (Novela)",
         "author": "Miguel de Unamuno",
         "language": "Spanish",
@@ -157,7 +157,7 @@
         "paragraph_count": 1377
       },
       {
-        "id": "doc009",
+        "id": "pg54791",
         "title": "El Tesoro de Gastón: Novela",
         "author": "condesa de Emilia Pardo Bazán",
         "language": "Spanish",
@@ -167,7 +167,7 @@
         "paragraph_count": 580
       },
       {
-        "id": "doc010",
+        "id": "pg61202",
         "title": "Novelas ejemplares",
         "author": "Miguel de Cervantes Saavedra",
         "language": "Spanish",
@@ -183,19 +183,19 @@
     "val_bytes": 724937,
     "val_fraction": 0.100583,
     "val_document_ids": [
-      "doc000",
-      "doc008",
-      "doc009"
+      "pg14944",
+      "pg44358",
+      "pg54791"
     ],
     "train_document_ids": [
-      "doc001",
-      "doc002",
-      "doc003",
-      "doc004",
-      "doc005",
-      "doc006",
-      "doc007",
-      "doc010"
+      "pg15115",
+      "pg15532",
+      "pg2000",
+      "pg21831",
+      "pg24536",
+      "pg26983",
+      "pg36990",
+      "pg61202"
     ],
     "total_paragraphs": 21233,
     "duplicate_paragraphs_removed": 372,
@@ -235,10 +235,10 @@
         "<eos>",
         "<unk>"
       ],
-      "train_tokens": 1842628,
-      "val_tokens": 221902,
-      "train_bytes_per_token": 3.518,
-      "val_bytes_per_token": 3.2669
+      "train_tokens": 1842372,
+      "val_tokens": 221874,
+      "train_bytes_per_token": 3.5185,
+      "val_bytes_per_token": 3.2673
     }
   }
 }

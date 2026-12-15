@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "dry_run": true,
+    "count": 10,
+    "source_runs": [
+      "A3"
+    ],
+    "error_categories": [
+      "arithmetic carry error",
+      "repetition loop",
+      "syntactic incoherence"
+    ],
+    "timestamp": "2026-12-15T15:00:02.562704+00:00",
+    "note": "Uncensored real validation failures from tau=0 greedy decoding."
+  },
+  "failures": [
+    {
+      "run_id": "A3",
+      "prompt": "943 - 364 =",
+      "gold_target": "579",
+      "raw_model_output": " 144",
+      "error_category": "arithmetic carry error",
+      "split": "val"
+    },
+    {
+      "run_id": "A3",
+      "prompt": "548 + 119 =",
+      "gold_target": "667",
+      "raw_model_output": " 144",
+      "error_category": "arithmetic carry error",
+      "split": "val"
+    },
+    {
+      "run_id": "A3",
+      "prompt": "446 + 484 =",
+      "gold_target": "930",
+      "raw_model_output": " 144",
+      "error_category": "arithmetic carry error",
+      "split": "val"
+    },
+    {
+      "run_id": "A3",
+      "prompt": "582 - 352 =",
+      "gold_target": "230",
+      "raw_model_output": " 144",
+      "error_category": "arithmetic carry error",
+      "split": "val"
+    },
+    {
+      "run_id": "A3",
+      "prompt": "757 + 874 =",
+      "gold_target": "1631",
+      "raw_model_output": " 144",
+      "error_category": "arithmetic carry error",
+      "split": "val"
+    },
+    {
+      "run_id": "A3",
+      "prompt": "551 + 205 =",
+      "gold_target": "756",
+      "raw_model_output": " 144",
+      "error_category": "arithmetic carry error",
+      "split": "val"
+    },
+    {
+      "run_id": "A3",
+      "prompt": "80 * 96 =",
+      "gold_target": "7680",
+      "raw_model_output": " 1440",
+      "error_category": "arithmetic carry error",
+      "split": "val"
+    },
+    {
+      "run_id": "A3",
+      "prompt": "768 + 749 =",
+      "gold_target": "1517",
+      "raw_model_output": " 144",
+      "error_category": "arithmetic carry error",
+      "split": "val"
+    },
+    {
+      "run_id": "A3",
+      "prompt": "879 - 348 =",
+      "gold_target": "531",
+      "raw_model_output": " 144",
+      "error_category": "arithmetic carry error",
+      "split": "val"
+    },
+    {
+      "run_id": "A3",
+      "prompt": "16 + 576 =",
+      "gold_target": "592",
+      "raw_model_output": " 140",
+      "error_category": "arithmetic carry error",
+      "split": "val"
+    }
+  ]
+}

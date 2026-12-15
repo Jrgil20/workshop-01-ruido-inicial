@@ -434,7 +434,7 @@ def main():
         loss = F.cross_entropy(
             logits.reshape(-1, model_config["vocab_size"]).float(),
             y.reshape(-1),
-            ignore_index=-100 if domain == "arithmetic" else -100,
+            ignore_index=-100,
         )
         loss_value = float(loss.detach().item())
         last_train_loss = loss_value
@@ -491,18 +491,17 @@ def main():
             stopped_early = True
             stop_reason = "non_finite_loss_or_grad"
             stop_step = step
-            if log_this:
-                entry = {
-                    "step": step,
-                    "train_loss": loss_value,
-                    "val_loss": None,
-                    "grad_norm_L1": grad_l1,
-                    "grad_norm_L6": grad_l6,
-                    "grad_ratio_L1_L6": ratio,
-                    "is_nan_or_inf": True,
-                }
-                entry.update(act_vars)
-                time_series.append(sanitize_results_existing(entry))
+            entry = {
+                "step": step,
+                "train_loss": loss_value,
+                "val_loss": None,
+                "grad_norm_L1": grad_l1,
+                "grad_norm_L6": grad_l6,
+                "grad_ratio_L1_L6": ratio,
+                "is_nan_or_inf": True,
+            }
+            entry.update(act_vars)
+            time_series.append(sanitize_results_existing(entry))
             break
 
         optimizer.step()

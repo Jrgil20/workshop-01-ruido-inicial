@@ -1,0 +1,171 @@
+{
+  "metadata": {
+    "dry_run": true,
+    "seed": 42,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "decoding": "greedy/argmax",
+    "timestamp": "2026-12-15T15:00:02.561496+00:00"
+  },
+  "runs": {
+    "A3": {
+      "run_id": "A3",
+      "domain": "arithmetic",
+      "prompts": [
+        "45 + 12 =",
+        "128 + 64 =",
+        "9 * 7 =",
+        "2 + 2 =",
+        "17 - 5 ="
+      ],
+      "canary_prompt": {
+        "prompt": "2 + 2 =",
+        "step0_output": "========",
+        "final_output": " 144440"
+      },
+      "step0": [
+        {
+          "prompt": "45 + 12 =",
+          "output": "========",
+          "token_ids": [
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "stopped_on_eos": false
+        },
+        {
+          "prompt": "128 + 64 =",
+          "output": "========",
+          "token_ids": [
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "stopped_on_eos": false
+        },
+        {
+          "prompt": "9 * 7 =",
+          "output": "========",
+          "token_ids": [
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "stopped_on_eos": false
+        },
+        {
+          "prompt": "2 + 2 =",
+          "output": "========",
+          "token_ids": [
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "stopped_on_eos": false
+        },
+        {
+          "prompt": "17 - 5 =",
+          "output": "========",
+          "token_ids": [
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "stopped_on_eos": false
+        }
+      ],
+      "final": [
+        {
+          "prompt": "45 + 12 =",
+          "output": " 1444",
+          "token_ids": [
+            4,
+            9,
+            12,
+            12,
+            12
+          ],
+          "stopped_on_eos": true
+        },
+        {
+          "prompt": "128 + 64 =",
+          "output": " 144",
+          "token_ids": [
+            4,
+            9,
+            12,
+            12
+          ],
+          "stopped_on_eos": true
+        },
+        {
+          "prompt": "9 * 7 =",
+          "output": " 14440",
+          "token_ids": [
+            4,
+            9,
+            12,
+            12,
+            12,
+            8
+          ],
+          "stopped_on_eos": true
+        },
+        {
+          "prompt": "2 + 2 =",
+          "output": " 144440",
+          "token_ids": [
+            4,
+            9,
+            12,
+            12,
+            12,
+            12,
+            8
+          ],
+          "stopped_on_eos": true
+        },
+        {
+          "prompt": "17 - 5 =",
+          "output": " 14440",
+          "token_ids": [
+            4,
+            9,
+            12,
+            12,
+            12,
+            8
+          ],
+          "stopped_on_eos": true
+        }
+      ]
+    }
+  }
+}
