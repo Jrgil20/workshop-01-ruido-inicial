@@ -1,0 +1,244 @@
+{
+  "experiment": "EXP-01",
+  "generated_at": "2026-12-15T14:56:39.228666+00:00",
+  "seed": 42,
+  "split_hygiene_verified": true,
+  "arithmetic": {
+    "total": 50000,
+    "train": 40000,
+    "val": 10000,
+    "train_unique_full": 40000,
+    "val_unique_full": 10000,
+    "train_unique_prompts": 40000,
+    "val_unique_prompts": 10000,
+    "train_val_full_intersection": 0,
+    "train_val_prompt_intersection": 0,
+    "op_counts_train": {
+      "+": 16613,
+      "-": 16445,
+      "*": 6942
+    },
+    "op_counts_val": {
+      "+": 4118,
+      "-": 4127,
+      "*": 1755
+    },
+    "vocab_size": 19,
+    "vocab": [
+      "<pad>",
+      "<bos>",
+      "<eos>",
+      "<unk>",
+      " ",
+      "*",
+      "+",
+      "-",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "="
+    ],
+    "test_prompts": [
+      "45 + 12 =",
+      "128 + 64 =",
+      "9 * 7 ="
+    ],
+    "test_prompts_covered_by_vocab": true,
+    "max_input_len_tokens": 16,
+    "max_seq_len": 128,
+    "files": {
+      "train": "data/arithmetic_train.jsonl",
+      "val": "data/arithmetic_val.jsonl",
+      "vocab": "data/arithmetic_vocab.json"
+    },
+    "train_bytes": 2146861,
+    "val_bytes": 536743,
+    "train_sha256": "53ad1f001e19ea69ad213928bea58f64da158a754b03f7aadff4cc3abe715fb8",
+    "val_sha256": "90eed3742cb37a9e448588688138aa97eb8efacd9f77af55ef83aacb561d72b1"
+  },
+  "nl": {
+    "input_file": "data/nl_raw_es.txt",
+    "source_documents": [
+      {
+        "id": "doc000",
+        "title": "La Barraca",
+        "author": "Vicente Blasco Ibáñez",
+        "language": "Spanish",
+        "source": "https://www.gutenberg.org/ebooks/14944",
+        "raw_bytes": 345718,
+        "cleaned_bytes": 345416,
+        "paragraph_count": 1518
+      },
+      {
+        "id": "doc001",
+        "title": "Novelas y teatro",
+        "author": "Miguel de Cervantes Saavedra",
+        "language": "Spanish",
+        "source": "https://www.gutenberg.org/ebooks/15115",
+        "raw_bytes": 344151,
+        "cleaned_bytes": 333717,
+        "paragraph_count": 764
+      },
+      {
+        "id": "doc002",
+        "title": "Novelas Cortas",
+        "author": "Pedro Antonio de Alarcón",
+        "language": "English, Spanish",
+        "source": "https://www.gutenberg.org/ebooks/15532",
+        "raw_bytes": 435137,
+        "cleaned_bytes": 404317,
+        "paragraph_count": 2602
+      },
+      {
+        "id": "doc003",
+        "title": "Don Quijote",
+        "author": "Miguel de Cervantes Saavedra",
+        "language": "Spanish",
+        "source": "https://www.gutenberg.org/ebooks/2000",
+        "raw_bytes": 2168297,
+        "cleaned_bytes": 2166543,
+        "paragraph_count": 5277
+      },
+      {
+        "id": "doc004",
+        "title": "Misericordia",
+        "author": "Benito Pérez Galdós",
+        "language": "Spanish",
+        "source": "https://www.gutenberg.org/ebooks/21831",
+        "raw_bytes": 491914,
+        "cleaned_bytes": 491432,
+        "paragraph_count": 1508
+      },
+      {
+        "id": "doc005",
+        "title": "Los cuatro jinetes del apocalipsis",
+        "author": "Vicente Blasco Ibáñez",
+        "language": "Spanish",
+        "source": "https://www.gutenberg.org/ebooks/24536",
+        "raw_bytes": 822835,
+        "cleaned_bytes": 822513,
+        "paragraph_count": 2105
+      },
+      {
+        "id": "doc006",
+        "title": "Sangre y arena",
+        "author": "Vicente Blasco Ibáñez",
+        "language": "Spanish",
+        "source": "https://www.gutenberg.org/ebooks/26983",
+        "raw_bytes": 673277,
+        "cleaned_bytes": 672365,
+        "paragraph_count": 2195
+      },
+      {
+        "id": "doc007",
+        "title": "La letra escarlata",
+        "author": "Nathaniel Hawthorne",
+        "language": "Spanish",
+        "source": "https://www.gutenberg.org/ebooks/36990",
+        "raw_bytes": 540149,
+        "cleaned_bytes": 539464,
+        "paragraph_count": 864
+      },
+      {
+        "id": "doc008",
+        "title": "La Tía Tula (Novela)",
+        "author": "Miguel de Unamuno",
+        "language": "Spanish",
+        "source": "https://www.gutenberg.org/ebooks/44358",
+        "raw_bytes": 177730,
+        "cleaned_bytes": 176998,
+        "paragraph_count": 1377
+      },
+      {
+        "id": "doc009",
+        "title": "El Tesoro de Gastón: Novela",
+        "author": "condesa de Emilia Pardo Bazán",
+        "language": "Spanish",
+        "source": "https://www.gutenberg.org/ebooks/54791",
+        "raw_bytes": 207448,
+        "cleaned_bytes": 202518,
+        "paragraph_count": 580
+      },
+      {
+        "id": "doc010",
+        "title": "Novelas ejemplares",
+        "author": "Miguel de Cervantes Saavedra",
+        "language": "Spanish",
+        "source": "https://www.gutenberg.org/ebooks/61202",
+        "raw_bytes": 1056864,
+        "cleaned_bytes": 1052017,
+        "paragraph_count": 2443
+      }
+    ],
+    "split_method": "document-boundary split; exhaustive subset choice closest to 10% of cleaned bytes; paragraphs globally deduplicated before split",
+    "total_bytes": 7207320,
+    "train_bytes": 6482383,
+    "val_bytes": 724937,
+    "val_fraction": 0.100583,
+    "val_document_ids": [
+      "doc000",
+      "doc008",
+      "doc009"
+    ],
+    "train_document_ids": [
+      "doc001",
+      "doc002",
+      "doc003",
+      "doc004",
+      "doc005",
+      "doc006",
+      "doc007",
+      "doc010"
+    ],
+    "total_paragraphs": 21233,
+    "duplicate_paragraphs_removed": 372,
+    "train_paragraphs": 17758,
+    "val_paragraphs": 3475,
+    "train_val_paragraph_sha256_intersection": 0,
+    "train_para_sha_checked": 17758,
+    "val_para_sha_checked": 3475,
+    "train_sha256": "b9294ca3816d9b7cd1d80900b248662626530ec5c3f209330ef392badb84dd5d",
+    "val_sha256": "4d79ec40dd639292d00d5ec225cdf6a2ccaf85d409bfef5ed35485e18a07117e",
+    "files": {
+      "train": "data/nl_train.txt",
+      "val": "data/nl_val.txt"
+    },
+    "canary_prompts": {
+      "El cielo durante la tarde mostraba": {
+        "in_train": false,
+        "in_val": false
+      },
+      "La teoría principal sostiene que": {
+        "in_train": false,
+        "in_val": false
+      },
+      "El agua hierve a": {
+        "in_train": false,
+        "in_val": false
+      }
+    },
+    "bpe": {
+      "file": "data/bpe_nl_train_4096.json",
+      "vocab_size": 4096,
+      "requested_vocab_size": 4096,
+      "trained_on": "data/nl_train.txt",
+      "special_tokens": [
+        "<pad>",
+        "<bos>",
+        "<eos>",
+        "<unk>"
+      ],
+      "train_tokens": 1842628,
+      "val_tokens": 221902,
+      "train_bytes_per_token": 3.518,
+      "val_bytes_per_token": 3.2669
+    }
+  }
+}
